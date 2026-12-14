@@ -1,0 +1,103 @@
+:root{--noche:#3b2260;--violeta:#7450a8;--lavanda:#c9b3ea;--lila:#eee5fa;--blanco:#fffdff;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font:300 17px/1.65 Jost,system-ui,sans-serif;color:var(--noche);text-align:center;overflow-x:hidden;
+ background:linear-gradient(var(--lila),var(--blanco) 25%,#e4d6f7 55%,var(--blanco) 80%,var(--lavanda))}
+body.cerrada{overflow:hidden;height:100vh}
+h1,h2,.firma,.xv{font-family:Parisienne,cursive;font-weight:400;line-height:1.2;color:var(--violeta)}
+h1{font-size:clamp(5rem,30vw,9rem)}
+h2{font-size:2.6rem;margin-bottom:18px}
+h3{font-weight:500}
+main{overflow-x:clip;max-width:520px;margin:auto;position:relative;z-index:1}
+section{padding:56px 24px;position:relative;transition:opacity 1s,transform 1s}
+section.oculta{opacity:0;transform:translateY(24px)}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px}
+.nombre{font-size:clamp(2.8rem,13vw,4rem)}
+.xv{font-size:2rem}
+.fecha{font-size:1.3rem;font-weight:400;margin-bottom:22px}
+.lugar{background:var(--blanco);border:1px solid var(--lavanda);border-radius:140px 140px 18px 18px;padding:30px 22px 22px;margin-top:18px;box-shadow:0 12px 30px #7450a822}
+.lugar span{font-size:2rem}
+form{background:var(--blanco);border-radius:24px;padding:26px 20px;text-align:left;display:grid;gap:14px;box-shadow:0 14px 40px #7450a82b}
+fieldset{border:0;display:grid;gap:8px}
+legend{margin-bottom:8px}
+#nombre,.num input{width:100%;font:inherit;color:inherit;padding:12px;border:1px solid var(--lavanda);border-radius:12px;background:var(--blanco)}
+.op{display:flex;gap:10px;padding:12px;border:1px solid var(--lavanda);border-radius:12px;cursor:pointer}
+.op:has(:checked){background:var(--lila);border-color:var(--violeta)}
+input{accent-color:var(--violeta)}
+.num{display:flex;gap:10px;margin-top:8px}
+.num input{text-align:center}
+button{font:inherit;cursor:pointer;border:0;transition:transform .2s}
+button:hover,.boton:hover{transform:translateY(-2px)}
+button:active,.boton:active{transform:scale(.96)}
+.num button{min-width:52px;border-radius:12px;background:var(--lila);color:var(--noche);font-size:1.4rem}
+.boton{display:block;text-align:center;padding:15px;border-radius:40px;background:var(--noche);color:#fff;text-decoration:none;transition:transform .2s}
+#error{color:#9b1c55}#error:empty{display:none}
+small{text-align:center}
+.firma{font-size:2.4rem}
+.cierre{padding-bottom:130px}
+
+/* Portada: dos hojas que se abren */
+#portada{position:fixed;inset:0;z-index:5;display:grid;place-items:center;transition:visibility 0s 1.6s}
+.hoja{position:absolute;top:0;bottom:0;width:50%;background:radial-gradient(circle at 50% 30%,#f6f0ff,#c9b3ea 75%,#a98ad8);transition:transform 1.5s cubic-bezier(.7,0,.2,1)}
+.izq{left:0;box-shadow:2px 0 14px #3b226033}.der{right:0}
+.saludo{position:relative;display:grid;gap:10px;justify-items:center;padding:20px;transition:opacity .5s}
+#abrir{margin-top:26px;background:none;color:var(--noche);display:grid;justify-items:center;gap:12px}
+.sello{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#a783d6,#54318a);box-shadow:0 8px 20px #3b226066,inset 0 0 0 6px #ffffff26}
+.sello svg{width:60px}
+.abierta .izq{transform:translateX(-101%)}.abierta .der{transform:translateX(101%)}
+.abierta .saludo{opacity:0}.abierta#portada{visibility:hidden}
+
+/* Mariposas y destellos */
+#cielo{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.vuela{position:absolute;bottom:-60px;animation:subir linear infinite;opacity:.75}
+.vuela svg{width:100%}
+.luz{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px #c9a8ff;animation:brillo 4s ease-in-out infinite}
+.grande{display:block;width:90px;margin:0 auto}
+@keyframes subir{33%{transform:translate(45px,-38vh) rotate(14deg)}66%{transform:translate(-35px,-74vh) rotate(-12deg)}to{transform:translate(20px,-115vh)}}
+@keyframes brillo{0%,100%{opacity:0}50%{opacity:1}}
+
+body{background:linear-gradient(160deg,#d9c6f3,#f3ecfd 30%,#cdb5ee 65%,#e9defa)}
+section{margin:18px 14px;background:var(--blanco);border-radius:14px;box-shadow:0 8px 30px #54318a26;padding:48px 20px}
+.hero{gap:16px;padding-top:70px;padding-bottom:110px}
+.titulo{font:400 3.2rem/1.1 Parisienne,cursive;color:var(--violeta)}
+.ramo{position:absolute;width:150px;pointer-events:none}
+.ramo.a{top:-14px;left:-20px}.ramo.b{bottom:-14px;right:-20px;transform:rotate(180deg)}
+.adorno{width:190px;margin:4px auto}
+.castillo{position:absolute;bottom:0;right:0;z-index:1;width:230px;opacity:.7}
+.saludo{z-index:2}
+[data-arte] svg{width:100%;display:block}
+.ovalo{background:var(--lila);border-radius:50%/22%;padding:60px 22px}
+#cuenta{display:flex;justify-content:center;width:100%}
+#cuenta div{flex:1;font-size:.8rem}
+#cuenta div+div{border-left:1px solid var(--lavanda)}
+#cuenta b{display:block;font-size:2.1rem;font-weight:300;font-variant-numeric:tabular-nums}
+#musica{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:50px;background:var(--lila);border:2px solid var(--lavanda)}
+#disco{width:66px;height:66px;border-radius:50%;background:radial-gradient(circle,#fff 0 6%,#c9b3ea 7% 28%,transparent 29%),repeating-radial-gradient(circle,#54318a 0 3px,#7450a8 4px 5px)}
+.sonando #disco{animation:girar 3s linear infinite}
+@keyframes girar{to{transform:rotate(1turn)}}
+#play,#flot{width:46px;height:46px;border-radius:50%;background:var(--violeta);color:#fff}
+#flot{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:4;box-shadow:0 6px 20px #3b226040}
+#volumen{width:90px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.dos [data-arte]{width:110px;margin:8px auto}
+.marco{list-style:none;border:3px double var(--violeta);background:var(--lila);border-radius:120px 120px 24px 24px;padding:50px 18px 30px}
+.marco li b{display:block;font-weight:500}
+.marco li+li::before{content:"♥";display:block;margin:12px;color:var(--violeta)}
+.pasa{position:absolute;left:0;top:0}
+/* Relieve y profundidad */
+[data-arte] svg,.grande svg{filter:drop-shadow(0 3px 1px #54318a40) drop-shadow(0 12px 12px #3b226045)}
+.ramo svg{filter:drop-shadow(3px 7px 6px #3b226055)}
+.adorno svg{animation:flotar 6s ease-in-out infinite}
+@keyframes flotar{0%,100%{transform:perspective(500px) rotateY(-14deg)}50%{transform:perspective(500px) rotateY(14deg) translateY(-8px)}}
+section{box-shadow:0 2px 0 #fff inset,0 5px 0 var(--lavanda),0 18px 34px #3b226040}
+h1,h2,.titulo{text-shadow:0 1px 0 #fff,0 3px 0 #c9b3ea,0 6px 10px #3b226040}
+/* Mariposas 3D */
+.bf{display:block;position:relative;width:100%;aspect-ratio:5/4;perspective:260px;transform-style:preserve-3d}
+.bf svg{position:absolute;inset:0;width:100%!important;height:100%;overflow:visible;filter:none!important}
+.izq-a{animation:batir-i var(--ritmo,.34s) ease-in-out infinite alternate}
+.der-a{animation:batir-d var(--ritmo,.34s) ease-in-out infinite alternate}
+@keyframes batir-i{from{transform:rotateY(-8deg)}to{transform:rotateY(74deg)}}
+@keyframes batir-d{from{transform:rotateY(8deg)}to{transform:rotateY(-74deg)}}
+.pasa .bf,.vuela .bf,.grande .bf{filter:drop-shadow(0 6px 5px #3b226055)}
+.grande{width:120px}.sello .bf{width:66px}
+.pasa{will-change:transform}
