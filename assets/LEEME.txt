@@ -1,3 +1,0 @@
-MÚSICA: copie aquí el mp3 y escriba su ruta en CANCION (script.js).
-TEXTOS: index.html. COLORES: primera línea de styles.css.
-PUBLICAR: suba la carpeta completa a un alojamiento (por ejemplo, arrastrándola a app.netlify.com/drop).
